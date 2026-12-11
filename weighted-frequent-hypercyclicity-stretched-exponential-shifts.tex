@@ -1,0 +1,536 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\supp}{supp}
+
+\title{Weighted upper frequent hypercyclicity for shifts with weight products $\exp(an^b)$}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For parameters $a$ and $b$ in $(0,1]$, consider the backward shift on the Hilbert space of square-summable sequences
+whose first $n$ weights multiply to $\exp(an^b)$. Costa Jr., Ernst, Mestiri and Mouze asked how the existence of
+common weighted upper frequently hypercyclic vectors for a family of operators depends on the size of the parameter
+step that the family allows at each time. For fixed $b$ the shifts with $a$ in $(0,1]$ allow a step of order $n^{-b}$
+at time $n$, and for the weights $\exp(n^\beta)$, where $0<\beta<1$, the answer changes at $b=\beta$. When $b\le\beta$
+these shifts have a dense $G_\delta$ set of common vectors of this kind. When $b>\beta$, the set of $a$ for which a given
+vector works is a null set of Hausdorff dimension at most $\beta/b$, although for a typical vector it is residual. For
+every weight, a fixed vector is frequently hypercyclic in the weighted lower sense for at most countably many values of
+$a$, and for the weights $\exp(n^\beta)$ for at most one.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $X=\ell^2(\N_0)$ over $\C$, with $\N_0=\{0,1,2,\dots\}$. A family $(T_p)_{p\in P}$ of operators on $X$ has a
+common hypercyclic vector $x$ if the orbit $\{T_p^nx:n\ge0\}$ is dense in $X$ for every $p\in P$. For countable
+families the Baire category theorem makes common hypercyclic vectors residual as soon as each operator is
+hypercyclic, so the question is about uncountable families. Abakumov and Gordon showed that the multiples $\lambda B$,
+$\lambda>1$, of the unweighted backward shift have a common hypercyclic vector \cite{AG}. Costakis and Sambarino gave a
+criterion for one-parameter families \cite{CS}, and Bayart and Matheron gave general methods for producing common
+universal vectors \cite{BM07}; both books \cite{BMbook,GEP} have a chapter on the subject. For families indexed by
+subsets of $\mathbb R^d$ the dimension of the parameter set enters. Bayart gave sufficient conditions for every $d$
+\cite{Ba16}, and Bayart, Costa Jr.\ and Menet showed that for the
+weighted shifts $B_{w(\lambda)}$ with $w_1(\lambda)\cdots w_n(\lambda)=\exp(\lambda n^\alpha)$ the direct sums
+$B_{w(\lambda_1)}\oplus\cdots\oplus B_{w(\lambda_d)}$, $(\lambda_1,\dots,\lambda_d)\in(0,\infty)^d$, can have a common
+hypercyclic vector only if $\alpha\le1/d$ \cite[Example~3.4]{BCM}. Costa Jr.\ extended the criterion of Costakis and
+Sambarino to parameter sets of higher dimension, including H\"older curves and self-similar fractals, and with it the
+critical exponent $\alpha=1/d$ also gives a common hypercyclic vector \cite{Co24}; see the discussion in \cite{CEMM}.
+
+For $p=(a,b)$ with $0<a,b\le1$ put $g_p(t)=at^b$ for $t\ge0$ and let $B_p=B_{a,b}$ be the backward shift
+\[
+ (B_px)_j=e^{g_p(j+1)-g_p(j)}\,x_{j+1}\qquad(j\in\N_0),
+\]
+whose weights have products $e^{g_p(n)}=\exp(an^b)$. Costa Jr., Ernst, Mestiri and Mouze proved a criterion for
+one-parameter families in which a parameter step of size $1/F(n)$ at time $n$ is allowed, with $\sum_n1/F(n)=\infty$
+\cite[Theorem~2.1]{CEMM}. With it they treated the family with $a=b$, noted that neither their criterion nor the
+results of \cite{BCM} apply when $a$ and $b$ vary independently, and asked whether the whole family
+$(B_{a,b})_{(a,b)\in(0,1]^2}$ has a common hypercyclic vector \cite[Remark~2.4 and Question~10]{CEMM}. That question
+was answered by Z.~He: the common hypercyclic vectors of the family form a dense $G_\delta$ set, on $c_0$ and on every
+$\ell^p$, $1\le p<\infty$ \cite{He}.
+
+For a sequence $\alpha=(\alpha_n)_{n\ge1}$ of positive numbers with
+$S_N=\sum_{n\le N}\alpha_n\to\infty$ and $E\subset\N$ put
+\[
+ \overline d_\alpha(E)=\limsup_{N\to\infty}\frac1{S_N}\sum_{n\in E,\ n\le N}\alpha_n .
+\]
+For $\alpha_n=1$ this is the upper density, and positive upper density of the return sets to every open set is upper
+frequent hypercyclicity; for $\alpha_n=e^n$ positivity of $\overline d_\alpha(E)$ only asks that $E$ be infinite, and
+one recovers hypercyclicity. These weighted densities were studied by Ernst and Mouze \cite{EM19,EM21}. A vector $x$
+is a common $\alpha$-upper frequently hypercyclic vector of $(T_p)$ if $\overline d_\alpha(\{n:T_p^nx\in U\})>0$ for
+every $p$ and every nonempty open $U\subset X$. Costa Jr., Ernst, Mestiri and Mouze asked how the existence of such
+vectors depends on the growth of $F$ when $\alpha_n\to\infty$ and $\alpha_ne^{-n}\to0$ \cite[Question~13]{CEMM}. For
+the one-parameter families $a\mapsto B_{a,b}$ the natural $F$ is $F(n)=n^b$, the Lipschitz constant of
+$a\mapsto an^b$. We answer the question for these families and the weights $\alpha_n=e^{n^\beta}$.
+
+\begin{theorem}\label{thm:density}
+Let $0<\beta<1$, $0<b\le1$ and $\alpha_n=e^{n^\beta}$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item If $b\le\beta$, the common $\alpha$-upper frequently hypercyclic vectors of $(B_{a,b})_{0<a\le1}$ form a set
+that contains a dense $G_\delta$ subset of $X$.
+\item If $b>\beta$, then for every $x\in X$ and almost every $a\in(0,1]$, with respect to Lebesgue measure, $x$ is not an
+$\alpha$-upper frequently hypercyclic vector of $B_{a,b}$.
+\end{enumerate}
+\end{theorem}
+
+Here $\alpha_n/S_n$ is of order $n^{\beta-1}$ (Lemma~\ref{lem:window}), and the dividing line $b=\beta$ is where
+the series $\sum_n(\alpha_n/S_n)/F(n)$, comparable to $\sum_nn^{\beta-1-b}$, stops diverging. For hypercyclicity, $\alpha_n/S_n$ tends to a positive
+constant and the same expression becomes the condition $\sum_n1/F(n)=\infty$ of \cite[Theorem~2.1]{CEMM}. For upper
+frequent hypercyclicity the criterion of Mestiri \cite[Theorem~7]{Me}, in the form \cite[Theorem~1.2]{CEMM}, asks that
+the admissible steps $d_n$ satisfy $\sum_kd_{\gamma^k}=\infty$ for every integer $\gamma\ge2$, which for $d_n$ of order
+$1/F(n)$ is again a condition on $\sum_n(\alpha_n/S_n)/F(n)$ with $\alpha_n=1$, after condensation. Part (b) holds for
+every weight with $\sum_n\alpha_n/(S_nn^b)<\infty$ (Proposition~\ref{prop:none}); in particular, for $\alpha_n=1$ a fixed vector
+is upper frequently hypercyclic for $B_{a,b}$ only for a null set of $a$. Open problem~1 in Section~\ref{sec:open}
+asks whether the divergence of this series is also sufficient. Above the threshold the picture splits: for $b>\beta$
+the set of good parameters of a fixed vector has Hausdorff dimension at most $\beta/b$ (Proposition~\ref{prop:dim}),
+while for a typical vector it is residual (Remark~\ref{rem:typical}). For lower weighted densities, the argument of
+Bayart and Grivaux shows that a fixed vector is good for at most countably many $a$, for every weight
+(Proposition~\ref{prop:none}(ii)), which bears on \cite[Question~15]{CEMM} for these families; for
+$\alpha_n=e^{n^\beta}$ it is good for at most one $a$ (Proposition~\ref{prop:one}). Such vectors exist for each
+$B_{a,b}$: since $\sum_ne^{-2an^b}<\infty$, the shift satisfies the Frequent Hypercyclicity Criterion of Bayart and
+Grivaux \cite{BG}, with the forward weighted shift as right inverse on finitely supported vectors, and Ernst and Mouze
+showed that an operator satisfying the criterion is frequently hypercyclic for the lower weighted density with
+$\alpha_n=e^{n/\log n}$ \cite{EM21}, which is stronger than the lower density with $\alpha_n=e^{n^\beta}$
+\cite[Lemma~2.8]{EM19}.
+
+Section~\ref{sec:prelim} collects facts about the shifts, and Section~\ref{sec:density} proves
+Theorem~\ref{thm:density} and the propositions.
+
+\section{The shifts}\label{sec:prelim}
+
+Fix $p=(a,b)\in(0,1]^2$. The increments $g_p(j+1)-g_p(j)$ lie in $[0,1]$: the first is $a$, and for $t\ge1$ the
+derivative $abt^{b-1}$ is at most $1$. Hence $\nn{B_p}\le e$. Telescoping gives
+\begin{equation}\label{eq:iterate}
+ (B_p^nx)_j=e^{g_p(n+j)-g_p(j)}\,x_{n+j}\qquad(n,j\in\N_0).
+\end{equation}
+Since $t\mapsto t^b$ is concave and vanishes at $0$, it is subadditive, so
+\begin{equation}\label{eq:subadd}
+ 0\le g_p(n+j)-g_p(j)\le g_p(n)\le n .
+\end{equation}
+For fixed $n$, the map $(p,x)\mapsto B_p^nx$ is jointly continuous on $(0,1]^2\times X$: on finitely supported $x$ this
+is \eqref{eq:iterate}, and the bound $\nn{B_p^n}\le e^n$ extends it to all of $X$. Let $D$ be the countable set of
+finitely supported vectors with coordinates in $\mathbb Q+i\mathbb Q$; it is dense in $X$.
+
+\section{Weighted upper densities}\label{sec:density}
+
+We fix $b\in(0,1]$ and write $T_a=B_{a,b}$. The nonexistence half of Theorem~\ref{thm:density} holds for every weight,
+and we prove it in that generality first. Let $\alpha=(\alpha_n)_{n\ge1}$ be positive with $S_N=\sum_{n\le N}\alpha_n\to
+\infty$, and let the lower weighted density $\underline d_\alpha(E)$ be defined as $\overline d_\alpha(E)$ with
+$\liminf$ in place of $\limsup$.
+
+\begin{lemma}\label{lem:sum}
+If $\overline d_\alpha(E)>0$, then $\sum_{n\in E}\alpha_n/S_n=\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $\overline d_\alpha(E)>\delta>0$ and fix $N'$. For the infinitely many $N>N'$ with $\sum_{n\in E,n\le N}\alpha_n\ge
+\delta S_N$, since $S_n\le S_N$ for $n\le N$,
+\[
+ \sum_{n\in E,\ N'<n\le N}\frac{\alpha_n}{S_n}\ge\frac1{S_N}\sum_{n\in E,\ N'<n\le N}\alpha_n\ge\delta-\frac{S_{N'}}{S_N}.
+\]
+The right side tends to $\delta$, so the tails of the series do not tend to $0$.
+\end{proof}
+
+For $x\in X$, $0<r<1$ and $n\ge1$ let $A_n=A_n(x,r)$ be the set of $a\in(0,1]$ with $T_a^nx\in B(e_0,r)$, where $e_0$
+is the first unit vector and $B(e_0,r)$ the open ball. By \eqref{eq:iterate}, $(T_a^nx)_0=e^{an^b}x_n$, so $a\in A_n$
+forces $x_n\ne0$ and $1-r<e^{an^b}|x_n|<1+r$. Hence $A_n$ lies in an interval, and its Lebesgue measure satisfies
+\begin{equation}\label{eq:An}
+ |A_n|\le\ell_r\,n^{-b},\qquad \ell_r=\log\frac{1+r}{1-r}.
+\end{equation}
+
+\begin{proposition}\label{prop:none}
+Let $x\in X$ and $b\in(0,1]$.
+\begin{enumerate}
+\item[(i)] If $\sum_n\alpha_n/(S_nn^b)<\infty$, then for almost every $a\in(0,1]$ the vector $x$ is not an
+$\alpha$-upper frequently hypercyclic vector of $B_{a,b}$.
+\item[(ii)] For every weight $\alpha$, the set $\{n:B_{a,b}^nx\in B(e_0,1/2)\}$ has positive lower weighted density for
+at most countably many $a\in(0,1]$. In particular no uncountable set of parameters $a$ has a common
+$\alpha$-frequently hypercyclic vector, in the sense of lower weighted density.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By Tonelli's theorem and \eqref{eq:An},
+\[
+ \int_0^1\sum_{n\ge1}\frac{\alpha_n}{S_n}\mathbf 1_{A_n}(a)\,da\le\ell_r\sum_{n\ge1}\frac{\alpha_n}{S_nn^b}<\infty ,
+\]
+where $\mathbf 1_{A_n}$ is the indicator function of $A_n$. So for almost every $a$ the return set
+$\{n:T_a^nx\in B(e_0,r)\}$ has a convergent sum of $\alpha_n/S_n$ over its elements, and by Lemma~\ref{lem:sum} its
+upper weighted density is $0$.
+
+(ii) Take $r=1/2$ and let $R_a=\{n\ge1:a\in A_n\}$ be the return set of $x$ to $B(e_0,1/2)$ under $B_{a,b}$. If
+$a<a'$ and $n\in R_a\cap R_{a'}$, then $e^{an^b}|x_n|>1/2$ and $e^{a'n^b}|x_n|<3/2$, so $e^{(a'-a)n^b}<3$. Hence
+$R_a\cap R_{a'}$ is finite. Removing finitely many elements from a set does not change its lower weighted density,
+because $S_N\to\infty$, and for disjoint sets $E_1,\dots,E_K$ we have $\underline d_\alpha(E_1\cup\dots\cup
+E_K)\ge\sum_i\underline d_\alpha(E_i)$, since a $\liminf$ of a sum is at least the sum of the $\liminf$s. So if $K$
+parameters have $\underline d_\alpha(R_a)\ge1/j$, then $K/j\le\underline d_\alpha(\N)=1$. Thus for each $j$ at most
+$j$ parameters satisfy $\underline d_\alpha(R_a)\ge1/j$, and the set of $a$ with $\underline d_\alpha(R_a)>0$ is
+countable.
+\end{proof}
+
+The proof of (ii) is the argument of Bayart and Grivaux \cite[Theorem~4.5]{BG} and Bayart
+\cite[Proposition~6.4]{Ba16}, who show in this way that an uncountable family of multiples of one operator has no common
+frequently hypercyclic vector; see also \cite[Section~4]{CEMM}. For $b=1$ the shifts are the multiples $B_{a,1}=e^aB$ of
+the unweighted backward shift $B$, and for $\alpha_n=1$ part (ii) is then their result. Part (ii) bears on
+\cite[Question~15]{CEMM}: for every weight, no family $(B_{a,b})_{a\in\Lambda}$ with $\Lambda$ uncountable has a common
+$\alpha$-frequently hypercyclic vector in the sense of lower weighted density. For
+$\alpha_n=1$ and $b<1$, the absence of a common upper frequently hypercyclic vector for $(B_{a,b})_{a\in[a_0,a_1]}$
+follows from \cite[Theorem~3.12]{CEMM} with $\psi(n)=n^b$, whose hypothesis is the bound \eqref{eq:An}; part (i) adds
+weighted densities and the statement for almost every $a$.
+
+The single-parameter case of the construction below shows that each $B_{a,b}$ has a dense $G_\delta$ set of
+$\alpha$-upper frequently hypercyclic vectors, for every $b$ (Remark~\ref{rem:typical}).
+
+From now on $0<\beta<1$, $\alpha_n=e^{n^\beta}$ and $M_N=N^{1-\beta}$.
+
+\begin{lemma}\label{lem:window}
+Let $C_\beta=1+1/\beta$ and $c_\beta=\exp(-\beta2^{1-\beta})$. Then $S_N\le C_\beta M_Ne^{N^\beta}$ for all $N$, and
+$S_N\ge c_\beta M_Ne^{N^\beta}$ for all $N$ with $N-M_N\ge N/2$.
+\end{lemma}
+
+\begin{proof}
+By concavity of $t\mapsto t^\beta$, $n^\beta\le N^\beta-\beta(N-n)/M_N$ for $n\le N$. Summing the geometric series and
+using $(1-e^{-u})^{-1}\le1+1/u$ gives $S_N\le e^{N^\beta}(1+M_N/\beta)\le C_\beta M_Ne^{N^\beta}$, since $M_N\ge1$. For the
+lower bound take the last $\lfloor M_N\rfloor+1$ integers $n\le N$. They satisfy $n\ge N/2$, and the mean value theorem
+gives $N^\beta-n^\beta\le\beta(N/2)^{\beta-1}M_N=\beta2^{1-\beta}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}, part (b)]
+By Lemma~\ref{lem:window}, $\alpha_n/S_n\le c_\beta^{-1}n^{\beta-1}$ for large $n$, so $\sum_n\alpha_n/(S_nn^b)<\infty$
+when $b>\beta$. Proposition~\ref{prop:none}(i) applies.
+\end{proof}
+
+For $k\ge1$ put
+\[
+ N_k=\lceil k^{1/\beta}\rceil,\qquad J_k=\{N_k,\dots,N_{k+1}-1\},\qquad H_k=N_{k+1}-1,
+\]
+so that $k\le n^\beta<k+1$ for $n\in J_k$. By the mean value theorem $\#J_k$ is $\beta^{-1}\xi^{1/\beta-1}+O(1)$ for some
+$\xi\in(k,k+1)$, while $M_{H_k}=H_k^{1-\beta}$ and $H_k/(k+1)^{1/\beta}\to1$; hence $\#J_k/M_{H_k}\to1/\beta$.
+
+For this weight the mass of $S_N$ sits near $N$. For real $u\ge0$ write $S_u=S_{\lfloor u\rfloor}$. Choose $K\ge1$ and
+put $\rho_K=(C_\beta/c_\beta)e^{-\beta K}$. By concavity $(N-KM_N)^\beta\le N^\beta-\beta K$, so
+Lemma~\ref{lem:window} gives, for all large $N$,
+\begin{equation}\label{eq:tail}
+ S_{N-KM_N}\le C_\beta M_Ne^{N^\beta-\beta K}\le\rho_KS_N .
+\end{equation}
+
+\begin{proposition}\label{prop:one}
+Let $b\in(0,1]$, $0<a'<a\le1$ and $x\in X$. If the return set of $x$ to $B(e_0,1/2)$ under $B_{a,b}$ has positive
+lower $\alpha$-density, then $x$ is not a hypercyclic vector of $B_{a',b}$. In particular $x$ is an $\alpha$-frequently
+hypercyclic vector, in the sense of lower weighted density, for at most one operator $B_{a,b}$, $0<a\le1$.
+\end{proposition}
+
+\begin{proof}
+Let $R$ and $R'$ be the return sets of $x$ to $B(e_0,1/2)$ under $B_{a,b}$ and $B_{a',b}$. Let $n\in R$ and $m\in R'$
+with $m>n$. By \eqref{eq:iterate} the coordinate $m-n$ of $B_{a,b}^nx$ is $e^{a(m^b-(m-n)^b)}x_m$, of modulus less than
+$1/2$, while $e^{a'm^b}|x_m|>1/2$. Dividing, $(a-a')m^b<a(m-n)^b$, that is $m-n>\kappa m$ with
+$\kappa=((a-a')/a)^{1/b}\in(0,1)$. So $R$ does not meet the interval $((1-\kappa)m,m)$ for any $m\in R'$.
+
+Let $\delta>0$ with $\sum_{n\le N,\,n\in R}\alpha_n\ge\delta S_N$ for all large $N$, and take $K$ with $\rho_K<\delta$. By
+\eqref{eq:tail}, $R$ meets $(N-KM_N,N]$ for all large $N$. Since $KM_N=o(N)$, for large $m$ the interval
+$(m-1-KM_{m-1},m-1]$ lies in $((1-\kappa)m,m)$. Hence $R'$ is finite, and the orbit of $x$ under $B_{a',b}$ visits
+$B(e_0,1/2)$ only finitely often.
+\end{proof}
+
+\begin{proposition}\label{prop:dim}
+Let $b\in(0,1]$ and $x\in X$. The set $G(x)$ of $a\in(0,1]$ for which $x$ is an $\alpha$-upper frequently hypercyclic
+vector of $B_{a,b}$ has Hausdorff dimension at most $\beta/b$.
+\end{proposition}
+
+\begin{proof}
+For $n$ with $x_n\ne0$ let $I_n$ be the interval of $a$ with $1/2<e^{an^b}|x_n|<3/2$; it has length $n^{-b}\log3$ and
+contains every $a$ for which $B_{a,b}^nx\in B(e_0,1/2)$. If $x_n=0$ put $I_n=\emptyset$. For $j\ge1$ let $G_j$ be the set
+of $a$ whose return set $R_a$ to $B(e_0,1/2)$ satisfies $\sum_{n\le N,\,n\in R_a}\alpha_n>S_N/j$ for infinitely many
+$N$; then $G(x)\subset\bigcup_jG_j$, and it suffices to show $\dim G_j\le\beta/b$.
+
+Fix $j$, let $K$ satisfy $\rho_K<1/(2j)$, and use the blocks $J_k$ and the times $H_k$ defined before \eqref{eq:tail}.
+For large $k$ we have $\#J_k\le2M_{H_k}/\beta$ and $M_N\ge M_{H_k}/2$ for $N\in J_k$. Put $K'=K+2/\beta$ and
+$W_k=(H_k-K'M_{H_k},H_k]$. Let $a\in G_j$ and let $N\in J_k$ be one of its times, with $k$ large. By \eqref{eq:tail}
+the times $n\le N-KM_N$ carry weight less than $S_N/(2j)$, so the times $n\in R_a\cap(N-KM_N,N]$ carry weight more
+than $S_N/(2j)$. Each has weight $\alpha_n\le e^{N^\beta}\le S_N/(c_\beta M_N)$, so there are more than
+$c_\beta M_N/(2j)\ge c_\beta M_{H_k}/(4j)$ of them, and all lie in $W_k$. Thus $a$ belongs to the set $E_k$ of points
+lying in at least $c_\beta M_{H_k}/(4j)$ of the intervals $I_n$, $n\in W_k$, and every $a\in G_j$ lies in $E_k$ for
+infinitely many $k$.
+
+These intervals have length at most $L_k=(H_k/2)^{-b}\log3$, and an interval of length $L_k$ cannot contain two points
+at distance more than $L_k$. So a set of points of $E_k$ at mutual distances more than $L_k$ has at most
+$(K'M_{H_k}+1)\cdot4j/(c_\beta M_{H_k})\le p$ elements, with $p=8K'j/c_\beta$, and $E_k$ is covered by $p$ intervals of
+length $2L_k$. Since $H_k\ge k^{1/\beta}$, for $t>\beta/b$ the sum $\sum_kp(2L_k)^t$ converges, and its tails show that
+the $t$-dimensional Hausdorff measure of $G_j$ is $0$.
+\end{proof}
+
+For $b>\beta$ this is a second proof that $G(x)$ is a null set.
+
+For part (a) let $b\le\beta$ and $0<a_0\le1$. It suffices to show that the common $\alpha$-upper frequently
+hypercyclic vectors of $(T_a)_{a_0\le a\le1}$ contain a dense $G_\delta$ set: intersecting over $a_0=1/m$, $m\ge1$, gives
+part (a). We use the blocks $J_k$ and times $H_k$ defined before \eqref{eq:tail}. For an
+integer $q\ge1$, $J_k$ contains at least $\#J_k/q-1$ multiples of $q$, each of weight $\alpha_n\ge e^k\ge
+e^{-1}e^{H_k^\beta}$. With Lemma~\ref{lem:window}, for all $k$ beyond a threshold depending on $\beta$ and $q$,
+\begin{equation}\label{eq:grid}
+ \frac1{S_{H_k}}\sum_{n\in J_k\cap q\N}\alpha_n\ge\frac{e^{-1}}{2\beta qC_\beta}.
+\end{equation}
+
+\begin{lemma}\label{lem:blocks}
+Let $y\in X$ be supported in $\{0,\dots,d\}$ and $\varepsilon>0$. Choose $\eta>0$ and an integer $q>d$ with
+\begin{equation}\label{eq:eta}
+ (e^\eta-1)\nn y<\frac\varepsilon2,\qquad e^{2a_0d^b}\nn y^2\sum_{m\ge q}e^{-2a_0m^b}<\frac{\varepsilon^2}4 .
+\end{equation}
+For every $k_0\ge1$ there is a finitely supported $v$, supported in $\{N_{k_0},N_{k_0}+1,\dots\}$, with
+\[
+ \nn v^2\le e^{2a_0d^b}\nn y^2\sum_{n\ge N_{k_0}}e^{-2a_0n^b},
+\]
+such that every $a\in[a_0,1]$ has some $k\ge k_0$ with $\nn{T_a^nv-y}<\varepsilon$ for all $n\in J_k\cap q\N$.
+\end{lemma}
+
+\begin{proof}
+For $c\in[a_0,1]$ and $n\ge1$ let $F_{n,c}$ be the vector supported in $\{n,\dots,n+d\}$ with
+$(F_{n,c})_{n+j}=e^{-c((n+j)^b-j^b)}y_j$. Set $c_{k_0-1}=a_0$ and $c_k=\min\big(1,c_{k-1}+\eta N_{k+1}^{-b}\big)$ for
+$k\ge k_0$. Since $N_{k+1}\le2(k+1)^{1/\beta}$ and $b/\beta\le1$, the increments $\eta N_{k+1}^{-b}$ are at least a
+constant times $(k+1)^{-1}$, so $c_k=1$ for some first $k_1$. Put
+\[
+ v=\sum_{k=k_0}^{k_1}\ \sum_{n\in J_k\cap q\N}F_{n,c_k}.
+\]
+The supports are disjoint since $q>d$. Since $c_k\ge a_0$ and $(n+j)^b-j^b\ge n^b-d^b$, the bound on $\nn v^2$ holds.
+
+Let $a\in[a_0,1]$ and choose $k$ with $a\in[c_{k-1},c_k]$, and let $n\in J_k\cap q\N$. Blocks at times below $n$ are
+sent to $0$ by $T_a^n$. For the block at $n$, \eqref{eq:iterate} gives the coordinates
+$e^{-(c_k-a)((n+j)^b-j^b)}y_j$, $0\le j\le d$, and $0\le(c_k-a)((n+j)^b-j^b)\le(c_k-c_{k-1})n^b\le\eta$ by
+\eqref{eq:subadd} and $n<N_{k+1}$; the error there has norm at most $(e^\eta-1)\nn y$. A block at a time $m>n$, with
+rate $c\ge c_k\ge a$, is sent to the coordinates $m-n+j$, where the squared modulus of the multiplier is
+\[
+ \exp\Big(2(a-c)\big((m+j)^b-j^b\big)-2a\big((m-n+j)^b-j^b\big)\Big)\le e^{2a_0d^b}e^{-2a_0(m-n)^b},
+\]
+since $c\ge a$, $(m-n+j)^b-j^b\ge(m-n)^b-d^b>0$ because $m-n\ge q>d$, and $a\ge a_0$. These images are disjoint, the differences $m-n\ge q$ are distinct, and by \eqref{eq:eta} their sum has norm less
+than $\varepsilon/2$. Hence $\nn{T_a^nv-y}<\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:density}, part (a)]
+Let $y$, $\varepsilon$, $\eta$ and $q$ be as in Lemma~\ref{lem:blocks} and put $\theta=e^{-1}/(4\beta qC_\beta)$. For
+$L\ge1$ let $\mathcal V(y,\varepsilon,L)$ be the set of $z\in X$ such that every $a\in[a_0,1]$ has some $N\ge L$ with
+\[
+ \frac1{S_N}\sum_{n\le N,\ \nn{T_a^nz-y}<\varepsilon}\alpha_n>\theta .
+\]
+This set is open. If $N$ witnesses the inequality for $(z,a)$, the finitely many strict inequalities
+$\nn{T_a^nz-y}<\varepsilon$, $n\le N$, persist on a neighbourhood of $(z,a)$ by joint continuity, and further times
+only add weight, so $N$ is a witness on the whole neighbourhood. Finitely many such neighbourhoods cover the compact
+set $\{z\}\times[a_0,1]$. The intersection of their $z$-parts is a neighbourhood of $z$ inside
+$\mathcal V(y,\varepsilon,L)$.
+
+It is dense. Let $z_0$ be finitely supported, and take $k_0$ so large that $N_{k_0}$ exceeds $L$ and the support of
+$z_0$, that \eqref{eq:grid} holds for $k\ge k_0$, and that the bound on $\nn v$ in Lemma~\ref{lem:blocks} is as small as
+we like. For $a\in[a_0,1]$ take $k$ from Lemma~\ref{lem:blocks}. For $n\in J_k\cap q\N$ we have
+$T_a^n(z_0+v)=T_a^nv$, which is within $\varepsilon$ of $y$, so by \eqref{eq:grid} the horizon $N=H_k\ge L$ gives the
+fraction $2\theta>\theta$. Hence $z_0+v\in\mathcal V(y,\varepsilon,L)$.
+
+Intersect $\mathcal V(y,1/m,L)$ over $L\ge1$, $m\ge1$ and $y\in D$, the countable dense set of Section~\ref{sec:prelim}. By the
+Baire category theorem the intersection is a dense $G_\delta$ set. If $x$ is in it, then for each basis ball
+$B(y,1/m)$ and each $a\in[a_0,1]$ there are arbitrarily large $N$ at which the weighted proportion of times $n\le N$
+with $T_a^nx\in B(y,1/m)$ exceeds a fixed $\theta>0$, so the return set has positive weighted upper density. Every
+nonempty open set contains such a ball.
+\end{proof}
+
+\begin{remark}
+The proof of part (a) uses $b\le\beta$ only to make the increments $\eta N_{k+1}^{-b}$ non-summable, and it uses the
+special weight only through Lemma~\ref{lem:window} and the length of the blocks $J_k$.
+\end{remark}
+
+\begin{remark}\label{rem:typical}
+Let $b\in(0,1]$ be arbitrary and $0<a_0\le1$, and let $q$ and $\theta$ depend on $y$, $\varepsilon$ and $a_0$ as in
+the proof above. For a single parameter $a\in[a_0,1]$, take $c_k=a$ for all $k$ in the proof of
+Lemma~\ref{lem:blocks} and use the single block $J_{k_0}$. Nothing in that argument or in \eqref{eq:grid} uses
+$b\le\beta$, so for each such $a$ the set $\mathcal V_a(y,\varepsilon,L)$, defined as $\mathcal V(y,\varepsilon,L)$
+with $[a_0,1]$ replaced by $\{a\}$, is open and dense. Let $W(y,\varepsilon,L)$ be the set of pairs
+$(z,a)\in X\times[a_0,1]$ with some $N\ge L$ satisfying the inequality that defines $\mathcal V$. By joint continuity it
+is open, and its section at $a$ is $\mathcal V_a(y,\varepsilon,L)$. The intersection $P$ of the sets $W(y,1/m,L)$ over
+$y\in D$ and $m,L\ge1$ is a $G_\delta$ set whose every section $P^a$ is comeager in $X$. By the Kuratowski--Ulam
+theorem \cite[Theorem~8.41]{Ke}, $P$ is comeager in $X\times[a_0,1]$, and for a comeager set of $x\in X$ the section
+$P_x$ is comeager in $[a_0,1]$. If $(x,a)\in P$, then $x$ is an $\alpha$-upper frequently hypercyclic vector of
+$B_{a,b}$, as in the last paragraph of the proof above. Intersecting over $a_0=1/m$, for a typical $x$ the set of $a$
+for which $x$ is an $\alpha$-upper frequently hypercyclic vector of $B_{a,b}$ is residual in $(0,1]$. When $b>\beta$ this set is also a null set, by Theorem~\ref{thm:density}(b), so a
+typical vector is good for parameters that are large in category and small in measure.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{General weights.} Let $\alpha$ be a weight with $\alpha_n\to\infty$ and $\alpha_ne^{-n}\to0$. If
+$\sum_n\alpha_n/(S_nn^b)=\infty$, do the shifts $(B_{a,b})_{0<a\le1}$ have a common $\alpha$-upper frequently
+hypercyclic vector? By Proposition~\ref{prop:none} the divergence is necessary, and for $\alpha_n=e^{n^\beta}$ it is
+sufficient by Theorem~\ref{thm:density}. The existence proof uses that the mass of $S_N$ sits in a window of length
+$M_N=N^{1-\beta}$ below $N$, so that one block of times of that length carries a fixed proportion of $S_N$, and that
+the parameter steps $\eta N_{k+1}^{-b}$ over consecutive blocks have a divergent sum. For weights such as $e^{n/\log n}$
+or $e^{(\log n)^2}$ the window has a different length, and the two requirements no longer reduce to the single series
+above without a regularity assumption on $\alpha$ that we have not formulated.
+
+\item \emph{Two parameters and weighted densities.} Does the family $(B_{a,b})$, with $(a,b)$ ranging over
+$(0,1]\times(0,\beta]$, have a common $\alpha$-upper frequently hypercyclic vector for $\alpha_n=e^{n^\beta}$? In the
+proof of Theorem~\ref{thm:density} a whole block $J_k$ serves one parameter interval, because $(c_k-a)n^b$ stays below
+$\eta$ for every $n\in J_k$. Common hypercyclicity asks for only one good time per parameter and per target, and the
+two-parameter family is treated in \cite{He}; here a whole block of times must serve each parameter. A two-parameter version would need patches of parameters that stay within $\eta$ of a common rate over a whole block,
+and an order in which to visit them.
+
+\item \emph{The dimension of the good set.} Let $b>\beta$. By Proposition~\ref{prop:dim} and
+Remark~\ref{rem:typical}, the set $G(x)$ is residual for typical $x$ and has Hausdorff dimension at most $\beta/b$ for
+every $x$. Is there an $x$ with $\dim G(x)=\beta/b$? A lower bound needs a vector serving a Cantor set of parameters
+at the scales $k^{-b/\beta}$ of the covering in Proposition~\ref{prop:dim}. In Lemma~\ref{lem:blocks} the rates
+increase along the blocks, which serves an interval. Rates may also decrease: a later block at time $m$ with rate
+$c<a$ does not spoil the approximation at time $n$ for the parameter $a$ as long as $(a-c)m^b$ stays below a fixed
+multiple of $a(m-n)^b$, the inequality met in the proof of Proposition~\ref{prop:one}. A schedule that revisits
+parameters at spacing $\varepsilon/K$ over $K$ alternate blocks appears to meet this inequality and to give the
+covering pattern of dimension $\beta/b$, but the weighted densities along the resulting Cantor set have not been
+estimated.
+
+\item \emph{Two operators and lower densities.} Let $\alpha_n=1$. Do $B_{a,b}$ and $B_{a',b}$, $a\ne a'$, have a
+common frequently hypercyclic vector? Costa Jr., Ernst, Mestiri and Mouze note that for frequent hypercyclicity the
+question is not trivial even for two operators \cite{CEMM}, and the criterion of Grivaux, Matheron and Menet
+recalled there as \cite[Proposition~4.4]{CEMM} needs the ratio of the weight products to converge, while here it is
+$e^{(a-a')n^b}$. The proof of Proposition~\ref{prop:one} shows that the two return sets to $B(e_0,1/2)$ avoid each other
+at ratios close to $1$. For $\alpha_n=e^{n^\beta}$ a set of positive lower density meets every window of length $KM_N$
+below $N$, which excludes a second parameter; for $\alpha_n=1$ such a set may have gaps of ratio $\lambda>1$, and the
+argument stops.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proofs. The script \texttt{check\_shifts.py} uses Python~3 and its standard library.
+It checks numerically the two-sided bound of
+Lemma~\ref{lem:window} for $\beta\in\{0.3,0.5,0.8\}$ and $N\le10^5$ (in logarithmic form, in floating point), the
+mean value bounds for $\#J_k$ for $100\le k\le2\cdot10^4$, and the inequalities \eqref{eq:subadd} and the multiplier bound in the proof of
+Lemma~\ref{lem:blocks} at random parameters. Its output is \texttt{CHECK.log}; both are distributed with the source
+files. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{AG}
+E.~Abakumov and J.~Gordon, \emph{Common hypercyclic vectors for multiples of backward shift}, J.\ Funct.\ Anal.\
+\textbf{200} (2003), 494--504. \url{https://doi.org/10.1016/S0022-1236(02)00030-7}
+
+\bibitem{Ba16}
+F.~Bayart, \emph{Common hypercyclic vectors for high-dimensional families of operators}, Int.\ Math.\ Res.\ Not.\ IMRN
+\textbf{2016} (2016), no.~21, 6512--6552. \url{https://doi.org/10.1093/imrn/rnv354}
+
+\bibitem{BCM}
+F.~Bayart, F.~Costa Jr.\ and Q.~Menet, \emph{Common hypercyclic vectors and dimension of the parameter set}, Indiana
+Univ.\ Math.\ J.\ \textbf{71} (2022), 1763--1795. \url{https://doi.org/10.1512/iumj.2022.71.9369}; arXiv:2103.13152.
+Numbered statements are cited from the arXiv version.
+
+\bibitem{BG}
+F.~Bayart and S.~Grivaux, \emph{Frequently hypercyclic operators}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{358} (2006),
+5083--5117. \url{https://doi.org/10.1090/S0002-9947-06-04019-0}
+
+\bibitem{BM07}
+F.~Bayart and \'E.~Matheron, \emph{How to get common universal vectors}, Indiana Univ.\ Math.\ J.\ \textbf{56}
+(2007), 553--580. \url{https://doi.org/10.1512/iumj.2007.56.2863}
+
+\bibitem{BMbook}
+F.~Bayart and \'E.~Matheron, \emph{Dynamics of Linear Operators}, Cambridge Tracts in Mathematics 179, Cambridge
+University Press, 2009. \url{https://doi.org/10.1017/CBO9780511581113}
+
+\bibitem{CEMM}
+F.~Costa Jr., R.~Ernst, M.~Mestiri and A.~Mouze, \emph{Existence and non-existence in common hypercyclicity and its
+frequent variants}, preprint, arXiv:2609.19219v1, 2026. \url{https://arxiv.org/abs/2609.19219}
+
+\bibitem{Co24}
+F.~Costa Jr., \emph{Self-similar fractals and common hypercyclicity}, J.\ Funct.\ Anal.\ \textbf{287} (2024), no.~3,
+Paper No.~110473. \url{https://doi.org/10.1016/j.jfa.2024.110473}; arXiv:2306.16026.
+
+\bibitem{CS}
+G.~Costakis and M.~Sambarino, \emph{Genericity of wild holomorphic functions and common hypercyclic vectors}, Adv.\
+Math.\ \textbf{182} (2004), 278--306. \url{https://doi.org/10.1016/S0001-8708(03)00079-3}
+
+\bibitem{EM19}
+R.~Ernst and A.~Mouze, \emph{A quantitative interpretation of the frequent hypercyclicity criterion}, Ergodic Theory
+Dynam.\ Systems \textbf{39} (2019), 898--924. \url{https://doi.org/10.1017/etds.2017.55}
+
+\bibitem{EM21}
+R.~Ernst and A.~Mouze, \emph{Frequent universality criterion and densities}, Ergodic Theory Dynam.\ Systems
+\textbf{41} (2021), 846--868. \url{https://doi.org/10.1017/etds.2019.103}
+
+\bibitem{GEP}
+K.-G.~Grosse-Erdmann and A.~Peris Manguillot, \emph{Linear Chaos}, Universitext, Springer, London, 2011.
+\url{https://doi.org/10.1007/978-1-4471-2170-1}
+
+\bibitem{He}
+Z.~He, \emph{Common hypercyclicity for all stretched-exponential shifts in the parameter square}, preprint, Zenodo,
+2026. \url{https://doi.org/10.5281/zenodo.24800555}
+
+\bibitem{Ke}
+A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics \textbf{156}, Springer, New York,
+1995. \url{https://doi.org/10.1007/978-1-4612-4190-4}
+
+\bibitem{Me}
+M.~Mestiri, \emph{Common upper frequent hypercyclicity}, Studia Math.\ \textbf{250} (2020), 1--18.
+\url{https://doi.org/10.4064/sm180410-10-9}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~13 of \cite{CEMM} was taken. Four AI sessions worked on
+it: two OpenAI Codex sessions (model gpt-6.2-sol) and two Claude Opus 5.5 (Anthropic) sessions, one of which consulted a
+second Claude model acting as reviewer. One Codex session gave Theorem~\ref{thm:density}
+for $a$ in $[1/2,1]$ with its proof, and the other refereed it once, working from the manuscript alone. One Claude
+session checked the proof line by line and extended Theorem~\ref{thm:density} to all $a$ in $(0,1]$. It checked the citations and the
+hypotheses of the cited results against the sources, wrote the check script, and wrote the present text, the proofs of
+Lemma~\ref{lem:sum}, Propositions~\ref{prop:none}, \ref{prop:one} and~\ref{prop:dim} and Remark~\ref{rem:typical}, the
+other remarks and the open problems. Its reviewer proposed these five statements and the outlines of their proofs. The
+other Claude session read the text and the proofs before release. No Codex referee saw the extension to $(0,1]$ or
+these five statements. The questions, Theorem~2.1 of
+\cite{CEMM} and the diagonal case $a=b$ are due to Costa Jr., Ernst, Mestiri and Mouze \cite{CEMM}, and the case
+$\alpha_n=1$, $b<1$ of Proposition~\ref{prop:none}(i) follows from their Theorem~3.12. The argument for
+Proposition~\ref{prop:none}(ii) is that of Bayart and Grivaux \cite{BG} and Bayart \cite{Ba16}. The dimension bound for
+direct sums is due to Bayart, Costa Jr.\ and Menet \cite{BCM}, and the weighted densities are those of Ernst and Mouze
+\cite{EM19,EM21}. The common hypercyclic vectors for the whole family $(B_{a,b})_{(a,b)\in(0,1]^2}$ are due to He
+\cite{He}. What is new here is Theorem~\ref{thm:density}, Proposition~\ref{prop:none}
+for weighted densities and the family $(B_{a,b})$, Propositions~\ref{prop:one} and~\ref{prop:dim}, and Remark~\ref{rem:typical}. No proof assistant was used; the only
+computation is the
+numerical check described above. The human author directed and authorized the final release of this
+paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly
+responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\end{document}

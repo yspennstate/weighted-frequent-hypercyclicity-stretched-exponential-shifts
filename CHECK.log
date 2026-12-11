@@ -1,0 +1,15 @@
+PASS S_N upper bound, beta=0.3, N<=1e5
+PASS S_N lower bound, beta=0.3, for every N in [11, 1e5] with N - M_N >= N/2  the lower bound fails only for N <= 0
+PASS S_N upper bound, beta=0.5, N<=1e5
+PASS S_N lower bound, beta=0.5, for every N in [4, 1e5] with N - M_N >= N/2  the lower bound fails only for N <= 0
+PASS S_N upper bound, beta=0.8, N<=1e5
+PASS S_N lower bound, beta=0.8, for every N in [3, 1e5] with N - M_N >= N/2  the lower bound fails only for N <= 0
+INFO #J_k/M_Hk, beta=0.3 (limit 3.3333): k=10: 2.9952; k=100: 3.2950; k=1000: 3.3295; k=10000: 3.3329
+PASS #J_k within the mean value bounds +-1 for 100<=k<=2e4, beta=0.3  max |#J_k - M_Hk/beta| / M_Hk = 0.0383
+INFO #J_k/M_Hk, beta=0.5 (limit 2.0000): k=10: 1.9170; k=100: 1.9902; k=1000: 1.9990; k=10000: 1.9999
+PASS #J_k within the mean value bounds +-1 for 100<=k<=2e4, beta=0.5  max |#J_k - M_Hk/beta| / M_Hk = 0.0098
+INFO #J_k/M_Hk, beta=0.8 (limit 1.2500): k=10: 1.6478; k=100: 1.2619; k=1000: 1.2445; k=10000: 1.3000
+PASS #J_k within the mean value bounds +-1 for 100<=k<=2e4, beta=0.8  max |#J_k - M_Hk/beta| / M_Hk = 0.2639
+PASS 0 <= (n+j)^b - j^b <= n^b at 2e5 random points
+PASS tail multiplier bound at 2e5 random points
+All checks passed
