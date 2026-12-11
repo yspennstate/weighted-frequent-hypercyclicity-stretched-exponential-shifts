@@ -1,6 +1,10 @@
 # Weighted upper frequent hypercyclicity for shifts with weight products exp(an^b)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25107951.svg)](https://doi.org/10.5281/zenodo.25107951)
+
 Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25107951
 
 ## Abstract
 
