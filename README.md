@@ -6,6 +6,8 @@ Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Beni
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25107951
 
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25159723
+
 ## Abstract
 
 For parameters $a$ and $b$ in $(0,1]$, consider the backward shift on the Hilbert space of square-summable sequences whose first $n$ weights multiply to $\exp(an^b)$. Costa Jr., Ernst, Mestiri and Mouze asked how the existence of common weighted upper frequently hypercyclic vectors for a family of operators depends on the size of the parameter step that the family allows at each time. For fixed $b$ the shifts with $a$ in $(0,1]$ allow a step of order $n^{-b}$ at time $n$, and for the weights $\exp(n^\beta)$, where $0<\beta<1$, the answer changes at $b=\beta$. When $b\le\beta$ these shifts have a dense $G_\delta$ set of common vectors of this kind. When $b>\beta$, the set of $a$ for which a given vector works is a null set of Hausdorff dimension at most $\beta/b$, although for a typical vector it is residual. For every weight, a fixed vector is frequently hypercyclic in the weighted lower sense for at most countably many values of $a$, and for the weights $\exp(n^\beta)$ for at most one.
